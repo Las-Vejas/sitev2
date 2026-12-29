@@ -6,6 +6,7 @@ import { supabase } from '../db/supabase';
 import { POSTCARD_DESIGNS } from '@/lib/postcards';
 
 const { data, error } = await supabase.from('messages').select('*').order('created_at', { ascending: false });
+if (error) console.error('Failed to load guestbook messages:', error);
 
 type Message = {
   id: number;
@@ -29,6 +30,12 @@ export const prerender = false;
         <h1 class="text-8xl font-serif mb-4">Guestbook</h1>
         <p class="text-muted-foreground text-sm">Feel free to leave a message or thoughts about my site!</p>
       </div>
+
+      {error && (
+        <p role="alert" class="text-destructive text-sm pb-6">
+          Couldn't load the messages right now. Please try again later.
+        </p>
+      )}
 
       <div class="grid gap-6 p-4 grid-cols-1 justify-items-center sm:grid-cols-[repeat(auto-fit,minmax(400px,1fr))]">
         <GuestbookForm client:load />
